@@ -16,6 +16,21 @@ const liberoRows = [
   { method: "W²-VLA", scores: [99.6, 99.8, 99.2, 95.2, 98.5], accent: true },
 ];
 
+const liberoPlusHeaders = ["Camera", "Robot", "Language", "Light", "Background", "Noise", "Layout", "Overall"];
+const liberoPlusRows = [
+  { method: "Mantis", scores: [15.7, 41.8, 45.9, 45.1, 28.9, 39.2, 62.5, 39.8] },
+  { method: "Fast-WAM", scores: [16.4, 44.5, 68.9, 78.2, 53.7, 37.7, 60.7, 51.5] },
+  { method: "π₀", scores: [13.8, 6.0, 58.8, 85.0, 81.4, 79.0, 68.9, 53.6] },
+  { method: "VLA-JEPA", scores: [63.3, 67.1, 85.4, 95.6, 93.6, 66.3, 85.1, 79.5] },
+  { method: "OpenVLA-OFT", scores: [56.4, 31.9, 79.5, 88.7, 93.3, 75.8, 74.2, 69.6] },
+  { method: "StarVLA", scores: [52.5, 49.8, 88.5, 95.7, 95.7, 73.0, 76.9, 74.1] },
+  { method: "Being-H0.7", scores: [82.0, 59.0, 82.8, 97.8, 90.0, 93.5, 88.5, 82.1] },
+  { method: "Cosmos-Policy", scores: [75.8, 63.3, 81.7, 96.5, 88.9, 92.7, 82.2, 82.2] },
+  { method: "ImageWAM", scores: [80.8, 50.3, 91.4, 98.1, 85.5, 93.8, 80.5, 83.1] },
+  { method: "ABot-M0.5", scores: [70.5, 87.4, 88.6, 94.0, 89.7, 75.5, 85.2, 83.4] },
+  { method: "W²-VLA", scores: [72.9, 71.9, 90.3, 97.5, 90.4, 88.0, 82.7, 84.0], accent: true },
+];
+
 const robotwinRows = [
   { method: "π₀", easy: 46.42, hard: 16.34 },
   { method: "RDT", easy: 34.5, hard: 13.72 },
@@ -136,6 +151,34 @@ function liberoMarkup() {
     </div>`;
 }
 
+function liberoPlusMarkup() {
+  const headers = liberoPlusHeaders.map((header) => `<th scope="col">${header}</th>`).join("");
+  const rows = liberoPlusRows.map((row) => `
+    <tr${row.accent ? ' class="highlight"' : ""}>
+      <th scope="row">${row.method}</th>
+      ${row.scores.map((score) => `<td>${score.toFixed(1)}</td>`).join("")}
+    </tr>`).join("");
+
+  return `
+    <div class="result-panel" role="tabpanel">
+      <div class="panel-intro">
+        <div>
+          <span class="panel-kicker">10,030 evaluation instances · 7 perturbation types</span>
+          <h3>Zero-shot robustness on LIBERO-Plus</h3>
+          <p>We evaluate the policy trained on the original LIBERO data directly on LIBERO-Plus, with one trial per instance and no additional fine-tuning or adaptation.</p>
+        </div>
+        <div class="big-number"><strong>84.0%</strong><span>Overall success rate</span></div>
+      </div>
+      <div class="table-wrap" role="region" aria-label="LIBERO-Plus success rates" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Method</th>${headers}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <p class="table-note">Success rates (%). Overall is computed across all 10,030 instances (8,424 successes for W²-VLA). <a href="https://arxiv.org/html/2608.05369v2#S4.T2">See Table 2 in the paper</a>.</p>
+    </div>`;
+}
+
 function robotwinMarkup() {
   const bars = robotwinRows.map((row) => `
     <div class="twin-row${row.accent ? " accent" : ""}">
@@ -198,12 +241,15 @@ function ablationMarkup() {
     </div>`;
 }
 
+const benchmarkRenderers = {
+  libero: liberoMarkup,
+  "libero-plus": liberoPlusMarkup,
+  robotwin: robotwinMarkup,
+  ablation: ablationMarkup,
+};
+
 function renderBenchmark() {
-  benchmarkPanel.innerHTML = activeBenchmark === "libero"
-    ? liberoMarkup()
-    : activeBenchmark === "robotwin"
-      ? robotwinMarkup()
-      : ablationMarkup();
+  benchmarkPanel.innerHTML = benchmarkRenderers[activeBenchmark]();
 
   document.querySelectorAll("[data-benchmark]").forEach((button) => {
     const isActive = button.dataset.benchmark === activeBenchmark;

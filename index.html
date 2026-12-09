@@ -20,8 +20,8 @@
       content="https://yyyyu120.github.io/W2-VLA/assets/figures/world2wrist.png"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="./style.css" />
-    <script defer src="./script.js"></script>
+    <link rel="stylesheet" href="./style.css?v=libero-plus" />
+    <script defer src="./script.js?v=libero-plus"></script>
   </head>
   <body>
     <main id="top">
@@ -91,6 +91,7 @@
 
         <div class="hero-stats" aria-label="Key results">
           <div><strong>98.5<small>%</small></strong><span>LIBERO average</span></div>
+          <div><strong>84.0<small>%</small></strong><span>LIBERO-Plus zero-shot</span></div>
           <div><strong>60.71<small>%</small></strong><span>RoboTwin Easy</span></div>
           <div><strong>18.21<small>%</small></strong><span>RoboTwin Hard</span></div>
           <div><strong>80<small>+ Hz</small></strong><span>real-time generation</span></div>
@@ -109,7 +110,7 @@
       <section class="abstract-section page-section">
         <h2 class="abstract-title">Abstract</h2>
         <div class="abstract-box">
-          <p>Vision-language-action (VLA) models often treat main-view and wrist-view observations as parallel visual inputs, overlooking their distinct roles in robot manipulation. Fine-grained manipulation, however, benefits from anticipating how wrist-local interactions may evolve under the global task context. To address this limitation, we present <strong>World-to-Wrist VLA (W²-VLA)</strong>, a VLA model for fine-grained robot manipulation with task-conditioned future wrist modeling. Given current multi-view observations and an instruction, W²-VLA contextualizes a set of latent modeling tokens as a compact interface between the VLM and the wrist predictor. Conditioned on this interface and wrist history, the wrist predictor forecasts future wrist latents, which are converted into future-aware context for action prediction. In addition, we propose <strong>W²-CoT</strong>, a synthesis pipeline that produces structured annotations for manipulation progress, physical transition cues, and wrist-local evidence. These structured annotations provide auxiliary supervision to help shape the task-conditioned latent interface. Experiments on LIBERO, RoboTwin 2.0, and real-world manipulation tasks demonstrate improved fine-grained and contact-sensitive manipulation across single-arm and bimanual settings, while maintaining real-time action-generation above 80 Hz.</p>
+          <p>Vision-language-action (VLA) models often treat main-view and wrist-view observations as parallel visual inputs, overlooking their distinct roles in robot manipulation. Fine-grained manipulation, however, benefits from anticipating how wrist-local interactions may evolve under the global task context. To address this limitation, we present <strong>World-to-Wrist VLA (W²-VLA)</strong>, a VLA model for fine-grained robot manipulation with task-conditioned future wrist modeling. Given current multi-view observations and an instruction, W²-VLA contextualizes a set of latent modeling tokens as a compact interface between the VLM and the wrist predictor. Conditioned on this interface and wrist history, the wrist predictor forecasts future wrist latents, which are converted into future-aware context for action prediction. In addition, we propose <strong>W²-CoT</strong>, a synthesis pipeline that produces structured annotations for manipulation progress, physical transition cues, and wrist-local evidence. These structured annotations provide auxiliary supervision to help shape the task-conditioned latent interface. Experiments on LIBERO, LIBERO-Plus, RoboTwin 2.0, and real-world manipulation tasks demonstrate improved fine-grained and contact-sensitive manipulation across single-arm and bimanual settings, while maintaining real-time action-generation above 80 Hz.</p>
         </div>
         <div class="contribution-strip">
           <article><span>01</span><h3>Directional modeling</h3><p>Global world context is explicitly routed toward wrist-local dynamics.</p></article>
@@ -144,6 +145,7 @@
         <div class="results-shell">
           <div class="tab-list" role="tablist" aria-label="Benchmark result tables">
             <button type="button" role="tab" aria-selected="true" class="active" data-benchmark="libero">LIBERO</button>
+            <button type="button" role="tab" aria-selected="false" data-benchmark="libero-plus">LIBERO-Plus</button>
             <button type="button" role="tab" aria-selected="false" data-benchmark="robotwin">RoboTwin 2.0</button>
             <button type="button" role="tab" aria-selected="false" data-benchmark="ablation">Ablations</button>
           </div>

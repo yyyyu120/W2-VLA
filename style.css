@@ -362,7 +362,7 @@ main {
 .hero-stats {
   width: var(--content-width);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 46px auto 24px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -406,6 +406,7 @@ main {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-align: center;
 }
 
 .figure-card {
@@ -806,6 +807,18 @@ main {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 16px;
+}
+
+.table-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.table-note a {
+  color: var(--blue);
+  text-decoration: underline;
 }
 
 table {
@@ -1473,8 +1486,9 @@ footer p {
   .hero-figure,
   .paper-chart { width: var(--content-width); }
   .hero-stats { grid-template-columns: 1fr 1fr; }
-  .hero-stats > div:nth-child(2) { border-right: 0; }
-  .hero-stats > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .hero-stats > div:nth-child(even) { border-right: 0; }
+  .hero-stats > div:not(:last-child) { border-bottom: 1px solid var(--line); }
+  .hero-stats > div:last-child { grid-column: 1 / -1; }
   .page-section,
   .citation-section { width: var(--content-width); }
   .method-section,
@@ -1487,7 +1501,7 @@ footer p {
   .contribution-strip,
   .method-cards { grid-template-columns: 1fr; }
   .contribution-strip { gap: 1px; }
-  .tab-list { overflow-x: auto; }
+  .tab-list { flex-wrap: wrap; }
   .tab-list button { flex: 0 0 auto; }
   .result-panel { padding: 24px 16px; }
   .panel-intro { align-items: flex-start; flex-direction: column; gap: 20px; }
