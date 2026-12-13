@@ -2,9 +2,9 @@
 
 # W²-VLA
 
-***World-to-Wrist***<br>
-**Task-Conditioned Future Wrist Modeling**<br>
-**for Fine-Grained Robot Manipulation**
+**World-to-Wrist: Task-Conditioned Future Wrist Modeling for Fine-Grained Robot Manipulation**
+
+**Accepted at AAAI 2027**
 
 <a href="https://arxiv.org/abs/2608.05369"><img src="https://img.shields.io/badge/arXiv-2608.05369-b31b1b.svg" alt="arXiv paper"></a>
 <a href="https://yyyyu120.github.io/W2-VLA/"><img src="https://img.shields.io/badge/Project_Page-W^2--VLA-green" alt="Project Page"></a>
@@ -12,9 +12,7 @@
 <a href="https://huggingface.co/datasets/yuuu94/W2-VLA-CoT"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging_Face-W^2_CoT-yellow" alt="W^2-CoT"></a>
 <a href="https://huggingface.co/datasets/yuuu94/W2-VLA-Training-Data"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging_Face-Dataset-yellow" alt="Dataset"></a>
 
-W²-VLA combines a Qwen3-VL world branch, a frozen V-JEPA2.1 wrist encoder,
-future-wrist latent prediction, and a DiT action head. The same codebase
-supports LIBERO, RoboTwin, and real-world LeRobot datasets.
+W²-VLA predicts how the wrist-camera view will change as the robot carries out an instruction. The policy uses these predictions alongside the current observations to choose its next actions.
 
 <img src="assets/w2_vla_framework.jpg" alt="W2-VLA framework" width="100%"/>
 
@@ -394,10 +392,11 @@ Use `demo_randomized` for randomized-scene evaluation.
 ## 🤝 Citation
 
 ```bibtex
-@misc{pan2026worldtowristtaskconditionedfuturewrist,
+@inproceedings{pan2027worldtowrist,
   title        = {World-to-Wrist: Task-Conditioned Future Wrist Modeling for Fine-Grained Robot Manipulation},
-  author       = {Yuhao Pan and Haosong Peng and Zhengshen Zhang and Zhengyang Yan and Yalun Dai and Fushuo Huo and Chujie Wang and Tianyu Qi and Xiucheng Wang and Nan Cheng and Wenchao Xu},
-  year         = {2026},
+  author       = {Yuhao Pan and Haosong Peng and Zhengyang Yan and Yalun Dai and Fushuo Huo and Chujie Wang and Tianyu Qi and Xiucheng Wang and Nan Cheng and Zhengshen Zhang and Wenchao Xu},
+  booktitle    = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year         = {2027},
   eprint       = {2608.05369},
   archivePrefix = {arXiv},
   primaryClass = {cs.RO},
