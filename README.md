@@ -392,15 +392,14 @@ Use `demo_randomized` for randomized-scene evaluation.
 ## 🤝 Citation
 
 ```bibtex
-@inproceedings{pan2027worldtowrist,
-  title        = {World-to-Wrist: Task-Conditioned Future Wrist Modeling for Fine-Grained Robot Manipulation},
-  author       = {Yuhao Pan and Haosong Peng and Zhengyang Yan and Yalun Dai and Fushuo Huo and Chujie Wang and Tianyu Qi and Xiucheng Wang and Nan Cheng and Zhengshen Zhang and Wenchao Xu},
-  booktitle    = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  year         = {2027},
-  eprint       = {2608.05369},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.RO},
-  url          = {https://arxiv.org/abs/2608.05369}
+@misc{pan2026worldtowristtaskconditionedfuturewrist,
+      title={World-to-Wrist: Task-Conditioned Future Wrist Modeling for Fine-Grained Robot Manipulation},
+      author={Yuhao Pan and Haosong Peng and Zhengyang Yan and Yalun Dai and Fushuo Huo and Chujie Wang and Tianyu Qi and Xiucheng Wang and Nan Cheng and Zhengshen Zhang and Wenchao Xu},
+      year={2026},
+      eprint={2608.05369},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2608.05369},
 }
 ```
 
