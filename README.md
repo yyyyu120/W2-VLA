@@ -4,7 +4,7 @@
 
 **World-to-Wrist: Task-Conditioned Future Wrist Modeling for Fine-Grained Robot Manipulation**
 
-**Accepted at AAAI 2027**
+**AAAI 2027 · Oral Presentation**
 
 <a href="https://arxiv.org/abs/2608.05369"><img src="https://img.shields.io/badge/arXiv-2608.05369-b31b1b.svg" alt="arXiv paper"></a>
 <a href="https://yyyyu120.github.io/W2-VLA/"><img src="https://img.shields.io/badge/Project_Page-W^2--VLA-green" alt="Project Page"></a>
